@@ -1,0 +1,146 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f7fb;
+  color: #111827;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.header {
+  background: #111827;
+  color: #fff;
+  padding: 12px 0;
+}
+
+.header__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.header__sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 12px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+
+.card__title {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.grid > * {
+  flex: 1;
+  min-width: 200px;
+}
+
+.grid--end { align-items: end; }
+.grid--redeem > * { min-width: 220px; }
+
+.right { text-align: right; }
+
+.label {
+  display: block;
+  font-size: 12px;
+  color: #374151;
+  margin: 10px 0 6px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #2563eb;
+}
+
+.bigNumber {
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.midNumber {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.small { font-size: 12px; }
+
+.btn {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn--success { background: #10b981; }
+.btn--danger { background: #ef4444; }
+
+.tableWrap { overflow-x: auto; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.table th, .table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.table th.right, .table td.right { text-align: right; }
+
+.pill {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.historyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}

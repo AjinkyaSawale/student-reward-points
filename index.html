@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#111827" />
+
+  <title>Student Reward Points</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__bar">
+      <div>
+        <h1 class="header__title">Student Reward Points</h1>
+        <p class="header__sub">
+          Participation +10 | 1st +50 | 2nd +40 | 3rd +30
+        </p>
+      </div>
+      <button id="resetBtn" class="btn btn--danger" title="Clear all data">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dashboard -->
+    <section class="card">
+      <div class="grid">
+        <div>
+          <p class="muted">Total Points</p>
+          <div id="totalPoints" class="bigNumber">0</div>
+        </div>
+        <div>
+          <p class="muted">Estimated Fee Discount (optional)</p>
+          <div id="feeDiscount" class="midNumber">₹0</div>
+          <p class="muted small">Rule used: 1 point = ₹1 (you can change)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Activity -->
+    <section class="card">
+      <h2 class="card__title">Add Activity / Exam / Competition</h2>
+
+      <label class="label">Student Name (optional)</label>
+      <input id="studentName" class="input" placeholder="e.g., Rahul" />
+
+      <div class="grid">
+        <div>
+          <label class="label">Activity Name</label>
+          <input id="activityName" class="input" placeholder="e.g., Unit Test, Sports Day, Quiz" />
+        </div>
+        <div>
+          <label class="label">Category</label>
+          <select id="category" class="input">
+            <option value="Exam">Exam</option>
+            <option value="Competition">Competition</option>
+            <option value="Extracurricular">Extracurricular</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label class="label">Result</label>
+          <select id="result" class="input">
+            <option value="Participation">Participation</option>
+            <option value="1st">1st Position</option>
+            <option value="2nd">2nd Position</option>
+            <option value="3rd">3rd Position</option>
+          </select>
+        </div>
+        <div>
+          <label class="label">Date</label>
+          <input id="date" type="date" class="input" />
+        </div>
+      </div>
+
+      <div class="grid grid--end">
+        <div>
+          <p class="muted">Points for this entry</p>
+          <div id="entryPoints" class="midNumber">10</div>
+        </div>
+        <div class="right">
+          <button id="addBtn" class="btn btn--success">Save Entry</button>
+        </div>
+      </div>
+
+      <p class="muted small">Auto-calculation follows the rules.</p>
+    </section>
+
+    <!-- Redeem -->
+    <section class="card">
+      <h2 class="card__title">Redeem Points</h2>
+      <p class="muted small">This is a simple demo that reduces points locally.</p>
+
+      <div class="grid grid--redeem">
+        <div>
+          <label class="label">Points to Redeem</label>
+          <input id="redeemPoints" type="number" min="1" class="input" placeholder="e.g., 50" />
+        </div>
+        <div class="right">
+          <button id="redeemBtn" class="btn">Redeem</button>
+        </div>
+      </div>
+      <p id="redeemMsg" class="muted small"></p>
+    </section>
+
+    <!-- History -->
+    <section class="card">
+      <div class="historyHeader">
+        <h2 class="card__title">History</h2>
+        <p id="countInfo" class="muted small">0 entries</p>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Activity</th>
+              <th>Category</th>
+              <th>Result</th>
+              <th class="right">Points</th>
+              <th class="right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+
+      <p class="muted small">Works offline. Data is saved in browser localStorage.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/service-worker.js");
+    });
+  }
+</script>
+
+</body>
+</html>
